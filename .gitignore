@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/processed/
+data/original/*.xlsx
+*.db
+*.db-*
+*.zip
+~$*

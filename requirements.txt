@@ -1,0 +1,14 @@
+# Python 3.12. Versions are the ones tested on 29-30 Nov 2026.
+streamlit==1.67.0
+pandas==3.1.1
+numpy==2.5.5
+openpyxl==3.1.5
+plotly==7.2.0
+python-dotenv==1.2.4
+google-genai==3.6.1
+sqlglot==30.35.0
+
+# Tests and the deck build (not needed to run the app)
+pytest==9.2.0
+python-pptx==1.0.2
+pypdf==7.2.0

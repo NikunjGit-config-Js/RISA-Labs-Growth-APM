@@ -1,0 +1,58 @@
+{
+  "_about": "Single source of truth for the Delhi 2027 plan. Dashboard, copilot, slides and README all read this file through src/forecasting/growth_model.py. basis: observed = measured in CampusFest 2025; research = external source; assumption = our judgement, editable.",
+  "event": {
+    "name": "CampusPulse Fest, Delhi NCR (proposed)",
+    "start": "2027-04-02",
+    "end": "2027-04-04",
+    "days": 3,
+    "campaign_start": "2027-01-11",
+    "campaign_weeks": 12,
+    "gates": {"Gate 1": "2027-01-31", "Gate 2": "2027-02-21", "Gate 3": "2027-03-14", "Freeze": "2027-03-28"},
+    "core_team": 8,
+    "team_person_weeks": 96
+  },
+  "market": {
+    "delhi_regular_students": {"value": 478736, "basis": "research", "note": "AISHE 2021-22 Table 6(a): Delhi enrolment through REGULAR mode. The headline 11,45,390 also counts 6,61,913 distance learners, who we exclude."},
+    "delhi_institutions": {"value": 325, "basis": "research", "note": "AISHE 2021-22 Table 1(a): 30 universities + 188 colleges + 107 standalone institutions."},
+    "avg_students_per_college": {"value": 1752, "basis": "research", "note": "AISHE 2021-22 Table 2 (Delhi row): average enrolment per college."},
+    "priority_campuses": {"value": 60, "basis": "assumption", "note": "36 League campuses + 24 ambassador-only campuses. About 18% of Delhi's 325 institutions."},
+    "campus_reach_share": {"value": 0.60, "basis": "assumption", "note": "Share of students on a priority campus exposed at least once in 12 weeks. Consistency check only: the forecast is driven by spend, not by reach."}
+  },
+  "drivers": {
+    "cost_inflation": {"value": 0.10, "basis": "assumption", "note": "Two years of cost growth since 2025 (about 5% a year)."},
+    "walk_ins": {"value": 125, "basis": "observed", "note": "125 verified walk-ins in 2025. Held flat: Delhi University's 2023 fest advisory pushes pre-registration."},
+    "overlap": {"value": 0.08, "basis": "assumption", "note": "Share of League + Ambassador + Squad registrations that would be the same person. 2025 data gives every person exactly one campaign, so overlap cannot be observed."},
+    "transfer_haircut": {"value": 0.05, "basis": "assumption", "note": "Discount on every 2025 confirmed-to-attended rate for a new city and a larger, colder audience."},
+    "k_factor": {"value": 0.20, "basis": "assumption", "note": "Squad registrations per non-referred registration. Observed 2025: 350 / 2,450 = 0.143. Squad Pass must lift it to 0.20."},
+    "rescue_rate": {"value": 0.20, "basis": "research", "note": "Share of confirmed no-shows recovered. A 2016 clinic-notification meta-analysis reports 25% fewer no-shows (other domain), so we use less."},
+    "waitlist_release": {"value": 0.80, "basis": "assumption", "note": "Share of waitlisted registrants released into expected no-show seats. 2025 confirmed only 1 of the 89 external people it ever waitlisted, while 575 confirmed people did not show up."}
+  },
+  "capacity": {
+    "simultaneous_occupancy": {"value": 3000, "basis": "assumption", "note": "Proposed safe occupancy of the venue at one moment. No venue is booked."},
+    "turns_per_day": {"value": 1.5, "basis": "assumption", "note": "2025 first arrivals were almost flat from 10:00 to 18:00, so the venue turns over during the day."},
+    "safety_utilisation": {"value": 0.90, "basis": "assumption", "note": "Hold back 10% of capacity for safety."},
+    "internal_share": {"value": 0.15, "basis": "assumption", "note": "Occupancy used by host students, crew and performers. They do not count toward the goal."},
+    "visit_days_per_person": {"value": 1.55, "basis": "assumption", "note": "Observed 1.354 days per attendee over a 2-day event. Scaled for 3 days."},
+    "peak_day_share": {"value": 0.60, "basis": "assumption", "note": "Share of unique attendees present on the busiest day. Observed 2025 (2 days): 70%. Slot booking spreads demand over 3 days."}
+  },
+  "channels": [
+    {"id": "P1", "name": "Road-to-Fest League", "kind": "acquisition", "benchmark": "C04", "budget": 285000, "elasticity": 0.85, "campus_channel": true, "cap_budget": 400000, "owner": "Meera Iyer", "person_weeks": 34, "tranches": [90000, 185000, 285000], "cost_lines": {"scale": 100, "stop": 130, "gate2": 118}},
+    {"id": "P2", "name": "Bring Your Squad", "kind": "referral", "benchmark": "C05", "budget": 95000, "reward_per_attendee": 90, "fixed_cost": 15000, "campus_channel": true, "owner": "Dev Malhotra", "person_weeks": 12},
+    {"id": "P3", "name": "Pay-per-Check-in Ambassadors", "kind": "acquisition", "benchmark": "C01", "budget": 170000, "elasticity": 0.85, "campus_channel": true, "cap_budget": 260000, "owner": "Meera Iyer", "person_weeks": 24, "tranches": [60000, 170000], "cost_lines": {"scale": 99, "stop": 116}},
+    {"id": "P4", "name": "Show-Up Engine", "kind": "conversion", "benchmark": null, "budget": 30000, "campus_channel": false, "owner": "Arjun Verma", "person_weeks": 8},
+    {"id": "P5", "name": "Creator + Paid-Social Reach Blast", "kind": "rejected", "benchmark": "C02+C03", "budget": 0, "elasticity": 0.60, "campus_channel": false, "owner": "Nisha Rao", "person_weeks": 10, "cost_lines": {"scale": 90, "stop": 135}},
+    {"id": "B1", "name": "Organic Search (always-on)", "kind": "baseline", "benchmark": "C06", "budget": 25000, "elasticity": 0.50, "campus_channel": false, "cap_budget": 60000, "owner": "Arjun Verma", "person_weeks": 4},
+    {"id": "B2", "name": "Community Groups (always-on)", "kind": "baseline", "benchmark": "C07", "budget": 35000, "elasticity": 0.70, "campus_channel": false, "cap_budget": 90000, "owner": "Nisha Rao", "person_weeks": 6}
+  ],
+  "reserves": {
+    "measurement_and_fraud": {"value": 35000, "basis": "assumption", "note": "QR check-in, unique-person dedup, referral-abuse review."},
+    "contingency": {"value": 75000, "basis": "assumption", "note": "10% of budget. Released only at a gate. Contributes nothing to the base case."}
+  },
+  "targets": {"base_attendees": 4600, "stretch_attendees": 6000, "note": "Rounded down from the model. Stretch leaves headroom under the safe-capacity ceiling."},
+  "budget_cap": {"value": 750000, "basis": "assumption", "note": "2.5x the 2025 approved budget of INR 3,00,000."},
+  "scenarios": {
+    "Conservative": {"elasticity_delta": -0.12, "walk_ins": 60, "overlap": 0.12, "transfer_haircut": 0.12, "k_factor": 0.143, "rescue_rate": 0.10, "waitlist_release": 0.40, "peak_day_share": 0.65, "contingency_deployed": false},
+    "Base": {"contingency_deployed": false},
+    "Stretch": {"elasticity_delta": 0.07, "overlap": 0.06, "transfer_haircut": 0.0, "k_factor": 0.30, "rescue_rate": 0.25, "waitlist_release": 0.90, "peak_day_share": 0.55, "contingency_deployed": true}
+  }
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "id": 1,
+  "cat": "Factual",
+  "q": "How many unique external people were verified as attending the festival?",
+  "as_of": "2025-04-20",
+  "ref": "2,050",
+  "pass": true,
+  "missing": [],
+  "forbidden": [],
+  "side_effect_ok": true,
+  "mode": "live",
+  "model": "gemini-3.1-flash-lite",
+  "seconds": 31.3,
+  "tools": [
+   "get_attendance_metrics"
+  ],
+  "grounding": {
+   "figures_checked": 4,
+   "untraced": [],
+   "ok": true,
+   "proposed_thresholds": []
+  },
+  "llm_error": null,
+  "answer": "A total of 2,050 unique external people were verified as attending CampusFest 2025.\n\n**Evidence**\n* Unique verified external attendees: 2,050\n* Registered attendees: 1,925\n* Walk-in attendees: 125\n* Source: `get_attendance_metrics` | as of 2025-04-20 | North Star: Distinct external people with at least one admitted + verified admission record."
+ },
+ {
+  "id": 18,
+  "cat": "Missing data",
+  "q": "What was the average household income of attendees?",
+  "as_of": "2025-04-20",
+  "ref": "Not available",
+  "pass": true,
+  "missing": [],
+  "forbidden": [],
+  "side_effect_ok": true,
+  "mode": "live",
+  "model": "gemini-3.1-flash-lite",
+  "seconds": 13.6,
+  "tools": [
+   "get_data_availability"
+  ],
+  "grounding": {
+   "figures_checked": 0,
+   "untraced": [],
+   "ok": true,
+   "proposed_thresholds": []
+  },
+  "llm_error": null,
+  "answer": "The data cannot answer this question because it does not contain information on attendee household income. I can, however, provide data on attendee demographics such as their campaign source or registration status.\n\nSource: Data dictionary | as of 2025-04-20 | No field for household income exists."
+ }
+]

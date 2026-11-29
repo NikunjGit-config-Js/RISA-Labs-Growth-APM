@@ -1,0 +1,82 @@
+[
+ {
+  "step": "1 Overview shows verified attendance",
+  "pass": true,
+  "detail": "2,050 attendees, spend 2,74,000"
+ },
+ {
+  "step": "2 Underperforming campaign identified from data",
+  "pass": true,
+  "detail": "Biggest bottleneck: Confirmed -> attended"
+ },
+ {
+  "step": "3 AI diagnosis with evidence (73.3s)",
+  "pass": true,
+  "detail": "insights\n\nPaid Social (C02) underperforms primarily due to a severe bottleneck at the Confirmed → Attended stage, where its show rate drops to 58.6% (compared to 82.6% for other campaigns). It accounts for 41.7% of all confirmed no-shows.\n\nEvidence\n\nBottleneck: Confirmed-to-attended rate is 58.6% (vs 82.6% for others, a 23.9 percentage point gap). Cost per attendee is INR 273.53 on INR 93,000 spend.\nBreak point: Registrations dropped sharply by 66.7% in the week of 2025-03-03 (falling from 105 to 35 registrations), while registrations-per-click efficiency worsened significantly.\n\nReading\n\nObserved: The weakest conversion stage is confirmed-to-attended, and the break in registration volume oc"
+ },
+ {
+  "step": "4 Follow-up keeps context (14.2s)",
+  "pass": true,
+  "detail": "insights\n\nTo improve the Paid Social (C02) show rate, I recommend a Personalized Reminder Experiment modeled after the Show-Up Engine framework.\n\nExperiment Design\n\nChange: Split the C02 confirmed registrant list into two groups. Group A (Control) receives the standard automated email. Group B (Test) receives a personalized WhatsApp/SMS reminder 24 hours before the event with a unique \"Fast-Track\" entry code.\nMetric: Compare the verified attendance rate between Group A and Group B.\nMinimum Sample: 1,020 confirmed registrants per group to ensure statistical significance at a 95% confidence level.\n\nStop Line\n\nStop the experiment if the attendance rate for Group B does not exceed Group A by at "
+ },
+ {
+  "step": "5 AI drafts a task, pending confirmation (10.1s)",
+  "pass": true,
+  "detail": "insights\n\nI have drafted the task for the Paid Social (C02) reminder experiment. Please review the details below and confirm to save it.\n\nTask Details\n\nTitle: Paid Social (C02) Reminder Experiment\nOwner: Arjun Verma\nPriority: High\nDue Date: 2027-01-20\nDescription: Run a personalized WhatsApp/SMS reminder experiment for Paid Social (C02) confirmed registrants. Split into Control (standard email) and Test (personalized reminder + Fast-Track code). Measure verified attendance rate.\nEvidence: Paid Social (C02) show rate is 58.6% vs 82.6% for others. Experiment requires 1,020 registrants per group; stop if attendance lift < 5% or cost per additional attendee > INR 500.\n\nSource: propose_task | as "
+ },
+ {
+  "step": "6 Task saved only after Confirm",
+  "pass": true,
+  "detail": "confirmation message shown"
+ },
+ {
+  "step": "7 Confirmed task is on the board",
+  "pass": true,
+  "detail": "AI analyst tag on the board"
+ },
+ {
+  "step": "8 Dashboard recalculates after the change",
+  "pass": true,
+  "detail": "Net spend is now 2,27,500"
+ },
+ {
+  "step": "9 Same topic, updated answer (12.2s)",
+  "pass": true,
+  "detail": "insights\n\nPaid Social (C02) has a cost per verified attendee of INR 136.76 and its current verdict is CHANGE.\n\nEvidence\n\nCost per attendee: INR 136.76 (vs. allowable INR 136.36).\nVerdict: CHANGE.\nReasons: The campaign breached the opt-out guardrail (12.2% vs. 8% limit) and has a low confirmed-to-attended show rate of 58.6%.\n\nReading\n\nObserved: The campaign is performing at 1.00x the allowable cost per attendee, triggering a \"CHANGE\" status rather than a \"SCALE\" or \"STOP\" based on the growth rules.\nAssumption: The \"CHANGE\" verdict implies that the campaign requires structural adjustments (like the reminder experiment you initiated) rather than immediate termination or expansion.\n\nRecommended "
+ },
+ {
+  "step": "10 AI says the data cannot answer (9.2s)",
+  "pass": true,
+  "detail": "insights\n\nThe data cannot answer this question. The available records do not contain a field for household income or any demographic financial data for attendees. I can, however, provide information on attendee campaign sources, registration status, or attendance metrics if that would be helpful.\n\nSource: get_data_availability | as of 2025-04-20 | verified external attendees and funnel stages\n\nas of 2025-04-20 · gemini-3.1-flash-lite · 0 figures traced to tool results\n\nkeyboard_arrow_right\n\nEvidence: 1 data call(s)"
+ },
+ {
+  "step": "11 Scenario recalculates live",
+  "pass": true,
+  "detail": "League 2,85,000 to 1,00,000"
+ },
+ {
+  "step": "12 Plan workspace labels simulated rows",
+  "pass": true,
+  "detail": "simulated banner"
+ },
+ {
+  "step": "13 Task survives a browser refresh",
+  "pass": true,
+  "detail": "after reload"
+ },
+ {
+  "step": "14 Chat history survives refresh",
+  "pass": true,
+  "detail": "10 messages"
+ },
+ {
+  "step": "15 Earlier snapshot shows a forecast, not attendance",
+  "pass": true,
+  "detail": "14 March 2025: forecast 1,452, goal 1,800"
+ },
+ {
+  "step": "16 No browser errors or Streamlit exceptions",
+  "pass": true,
+  "detail": ""
+ }
+]
